@@ -10,6 +10,15 @@ st.title("Wind Energy Feasibility Interactive Dashboard")
 hourly_df = pd.read_csv("energy_output_72h.csv", parse_dates=["timestamp"])
 daily_df = pd.read_csv("energy_output_daily_72h.csv", parse_dates=["timestamp"])
 
+total_energy = daily_df["energy_kwh"].sum()
+avg_cf = hourly_df["capacity_factor"].mean() * 100
+max_wind = hourly_df["wind_m_s"].max()
+
+kpi1, kpi2, kpi3 = st.columns(3)
+kpi1.metric("Total Energy (72h)", f"{total_energy:,.0f} kWh")
+kpi2.metric("Average Capacity Factor", f"{avg_cf:.1f}%")
+kpi3.metric("Max Wind Speed", f"{max_wind:.1f} m/s")
+
 # 1. Hourly Wind Speed Forecast
 fig1 = go.Figure()
 fig1.add_trace(go.Scatter(x=hourly_df["timestamp"], y=hourly_df["wind_m_s"], mode='lines', name='Wind Speed (m/s)', line=dict(color='blue')))
@@ -135,4 +144,5 @@ with col9:
     st.plotly_chart(fig9, use_container_width=True, key="fig9")
 with col10:
     st.plotly_chart(fig10, use_container_width=True, key="fig10")
+
 
